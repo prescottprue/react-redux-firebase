@@ -43,16 +43,19 @@ import {
 import { useSelector } from 'react-redux'
 import { isLoaded, isEmpty } from 'react-redux-firebase'
 
-// A wrapper for <Route> that redirects to the login
-// screen if you're not yet authenticated or if auth is not
-// yet loaded
+// A wrapper for <Route> that waits for auth to load, then redirects
+// to the login screen if the user is not authenticated
 function PrivateRoute({ children, ...rest }) {
   const auth = useSelector(state => state.firebase.auth)
   return (
     <Route
       {...rest}
-      render={({ location }) =>
-        isLoaded(auth) && !isEmpty(auth) ? (
+      render={({ location }) => {
+        if (!isLoaded(auth)) {
+          return <div>Loading...</div>
+        }
+
+        return !isEmpty(auth) ? (
           children
         ) : (
           <Redirect
@@ -62,7 +65,7 @@ function PrivateRoute({ children, ...rest }) {
             }}
           />
         )
-      }
+      }}
     />
   );
 }
