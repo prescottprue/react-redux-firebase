@@ -72,7 +72,7 @@
     "@babel/cli": "^8.1.0",
     "@babel/core": "^8.1.0",
     "@babel/plugin-transform-class-properties": "^8.0.0",
-    "@babel/preset-env": "^8.0.6",
+    "@babel/preset-env": "^8.1.4",
     "@babel/preset-react": "^8.0.0",
     "@biomejs/biome": "^2.5.11",
     "@vitest/coverage-v8": "^5.0.0",
