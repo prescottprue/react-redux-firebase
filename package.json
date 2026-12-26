@@ -70,7 +70,7 @@
   },
   "devDependencies": {
     "@babel/cli": "^8.1.7",
-    "@babel/core": "^8.1.7",
+    "@babel/core": "^8.1.8",
     "@babel/plugin-transform-class-properties": "^8.0.1",
     "@babel/preset-env": "^8.1.4",
     "@babel/preset-react": "^8.0.1",
